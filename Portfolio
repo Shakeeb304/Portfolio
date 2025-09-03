@@ -1,0 +1,259 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Mail, Phone, MapPin, Linkedin, Shield, Send, Server, TerminalSquare, Network, Lock, ExternalLink } from "lucide-react";
+
+const skills = {
+  "Email Administration": [
+    "Mailbox Delegation",
+    "Quota Management",
+    "Transport Rules",
+    "Litigation Hold",
+    "Shared Mailboxes",
+    "DLs & Dynamic DLs",
+    "Security Groups"
+  ],
+  "Microsoft 365 & Exchange": [
+    "Exchange Online",
+    "Teams Federation",
+    "License Admin (E5/E1)",
+    "Remote Domains",
+    "Message Trace",
+    "Headers Analysis"
+  ],
+  Security: [
+    "Proofpoint",
+    "Anti‑Spam",
+    "Safe Links",
+    "Safe Attachments",
+    "Phishing Simulation"
+  ],
+  Scripting: ["PowerShell Automation"],
+  Networking: ["SPF", "MX", "PTR", "A/AAAA Records", "DNS Basics"],
+  Tools: ["ServiceNow", "Outlook", "CAB / DSR"]
+};
+
+const experience = [
+  {
+    company: "DuPont",
+    title: "Exchange Administrator",
+    period: "Nov 2023 – Apr 2024",
+    points: [
+      "Managed Distribution Lists, Dynamic DLs, Universal Security Groups, Shared Mailboxes in M365.",
+      "Administered email hygiene (Proofpoint) and DNS (SPF, MX, PTR, A/AAAA).",
+      "Troubleshot delivery with message tracing and header analysis; created transport rules and remote domains.",
+      "Automated routine admin with PowerShell; maintained documentation and compliance.",
+      "Handled ServiceNow tickets, ensured SLA adherence, and administered E5/E1 licenses."
+    ]
+  }
+];
+
+const projects = [
+  {
+    client: "Corteva",
+    role: "Exchange Administrator",
+    bullets: [
+      "Configured relays, email filters, Safe Links & Safe Attachments policies.",
+      "Managed IP/domain allow/deny lists; represented account in CAB; attended DSR daily.",
+      "Troubleshot complex hybrid mail flow and delivery issues."
+    ]
+  },
+  {
+    client: "DuPont",
+    role: "Exchange Administrator",
+    bullets: [
+      "Created message filters, transport rules, and remote domains for specific business needs.",
+      "Enabled Litigation Hold; applied mailbox & calendar delegations via PowerShell.",
+      "Resolved calls/emails/self‑service tickets within SLA while maintaining QoS."
+    ]
+  }
+];
+
+const Badge = ({ children }) => (
+  <span className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium shadow-sm">
+    {children}
+  </span>
+);
+
+const Section = ({ title, icon: Icon, children }) => (
+  <section className="mb-10">
+    <div className="mb-4 flex items-center gap-2">
+      {Icon && <Icon className="h-5 w-5" aria-hidden />}
+      <h2 className="text-xl font-semibold">{title}</h2>
+    </div>
+    <div>{children}</div>
+  </section>
+);
+
+export default function Portfolio() {
+  return (
+    <div className="min-h-screen w-full bg-gradient-to-b from-white to-slate-50 text-slate-800">
+      {/* Header / Hero */}
+      <header className="sticky top-0 z-10 backdrop-blur supports-[backdrop-filter]:bg-white/70 border-b">
+        <div className="mx-auto max-w-5xl px-4">
+          <div className="flex flex-col items-start justify-between gap-3 py-4 sm:flex-row sm:items-center">
+            <motion.h1
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="text-2xl font-bold tracking-tight"
+            >
+              Shakeeb Mohammed
+            </motion.h1>
+            <nav className="flex flex-wrap items-center gap-3 text-sm">
+              <a href="#experience" className="hover:underline">Experience</a>
+              <a href="#projects" className="hover:underline">Projects</a>
+              <a href="#skills" className="hover:underline">Skills</a>
+              <a href="#education" className="hover:underline">Education</a>
+              <a href="#contact" className="hover:underline">Contact</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {/* Content */}
+      <main className="mx-auto max-w-5xl px-4 py-10">
+        {/* Top Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mb-8 rounded-2xl border bg-white p-6 shadow-sm"
+        >
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-sm text-slate-600">Exchange Online • Proofpoint • Microsoft 365</p>
+              <h2 className="mt-1 text-2xl font-semibold">Email & Collaboration Engineer</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700">
+                Skilled engineer with hands‑on experience across Exchange Online, Proofpoint, and Microsoft 365.
+                Supported enterprise clients like <strong>DuPont</strong> and <strong>Corteva</strong>, improving service delivery and
+                reliability. Strong in DNS, PowerShell automation, and incident management with consistent SLA delivery.
+              </p>
+            </div>
+            <div className="grid gap-2 text-sm">
+              <a href="tel:+918184896591" className="inline-flex items-center gap-2 hover:underline"><Phone className="h-4 w-4"/> +91 8184896591</a>
+              <a href="mailto:shakeebmohd12@gmail.com" className="inline-flex items-center gap-2 hover:underline"><Mail className="h-4 w-4"/> shakeebmohd12@gmail.com</a>
+              <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4"/> Hyderabad, India</span>
+              <a target="_blank" rel="noreferrer" href="https://linkedin.com/in/shakeebmd" className="inline-flex items-center gap-2 hover:underline"><Linkedin className="h-4 w-4"/> linkedin.com/in/shakeebmd</a>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Experience */}
+        <div id="experience">
+          <Section title="Experience" icon={Server}>
+            <div className="grid gap-4">
+              {experience.map((job) => (
+                <div key={job.company} className="rounded-2xl border bg-white p-6 shadow-sm">
+                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                    <h3 className="text-lg font-semibold">{job.title} · {job.company}</h3>
+                    <span className="text-sm text-slate-600">{job.period}</span>
+                  </div>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
+                    {job.points.map((p, i) => (
+                      <li key={i}>{p}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Section>
+        </div>
+
+        {/* Projects / Client Work */}
+        <div id="projects">
+          <Section title="Client Projects" icon={Shield}>
+            <div className="grid gap-4 md:grid-cols-2">
+              {projects.map((prj, idx) => (
+                <div key={idx} className="rounded-2xl border bg-white p-6 shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-base font-semibold">{prj.client}</h3>
+                    <span className="rounded-full border px-2 py-1 text-xs">{prj.role}</span>
+                  </div>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
+                    {prj.bullets.map((b, i) => (
+                      <li key={i}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Section>
+        </div>
+
+        {/* Skills */}
+        <div id="skills">
+          <Section title="Skills" icon={TerminalSquare}>
+            <div className="grid gap-6 md:grid-cols-2">
+              {Object.entries(skills).map(([group, items]) => (
+                <div key={group} className="rounded-2xl border bg-white p-5 shadow-sm">
+                  <h4 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-600">{group}</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {items.map((it) => (
+                      <Badge key={it}>{it}</Badge>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Section>
+        </div>
+
+        {/* Education */}
+        <div id="education">
+          <Section title="Education" icon={Network}>
+            <div className="rounded-2xl border bg-white p-6 shadow-sm">
+              <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
+                <h3 className="text-base font-semibold">MVSR Engineering College, Nadergul — B.E. Electrical & Electronics</h3>
+                <span className="text-sm text-slate-600">Sep 2021 – Jun 2024</span>
+              </div>
+              <p className="mt-1 text-sm text-slate-700">CGPA: 8.06</p>
+            </div>
+          </Section>
+        </div>
+
+        {/* Call to Action */}
+        <div id="contact">
+          <Section title="Contact" icon={Lock}>
+            <div className="rounded-2xl border bg-white p-6 shadow-sm">
+              <p className="text-sm text-slate-700">
+                Open to <strong>remote</strong>, <strong>hybrid</strong>, or <strong>onsite</strong> roles in Email & Collaboration Engineering, M365/Exchange Administration, and Messaging Security.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a
+                  href="mailto:shakeebmohd12@gmail.com"
+                  className="inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-medium shadow-sm hover:shadow"
+                >
+                  <Send className="h-4 w-4"/> Email Me
+                </a>
+                <a
+                  target="_blank"
+                  rel="noreferrer"
+                  href="https://linkedin.com/in/shakeebmd"
+                  className="inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-medium shadow-sm hover:shadow"
+                >
+                  <Linkedin className="h-4 w-4"/> Connect on LinkedIn
+                </a>
+              </div>
+            </div>
+          </Section>
+        </div>
+
+        {/* Footer */}
+        <footer className="mt-8 grid place-items-center pb-8 text-xs text-slate-500">
+          <div className="flex items-center gap-1">
+            <span>© {new Date().getFullYear()} Shakeeb Mohammed</span>
+            <span className="opacity-50">·</span>
+            <a
+              className="inline-flex items-center gap-1 hover:underline"
+              href="https://linkedin.com/in/shakeebmd"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View LinkedIn <ExternalLink className="h-3 w-3"/>
+            </a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}
